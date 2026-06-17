@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* ============================================
-   BASE LAYOUT
+   GLOBAL STYLES & RESET
    ============================================ */
 
 * {
@@ -13,204 +13,396 @@
 }
 
 body {
-  background: #09030e; /* Deep space dark backdrop */
+  background: #0d0d0d;
   color: #ffffff;
-  overflow: hidden; /* Prevent scrolls during reveal animation */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Hide scrollbar during the initial curtain prelude */
+body.curtain-locked {
+  overflow: hidden !important;
+  height: 100vh;
+}
+
 /* ============================================
-   THEATRICAL VELVET CURTAINS
+   THEATER VELVET CURTAINS
    ============================================ */
 
 .curtain-velvet {
   background: 
-    radial-gradient(ellipse at 50% -20%, rgba(255, 255, 255, 0.18) 0%, transparent 65%),
+    radial-gradient(ellipse at 50% -20%, rgba(255, 255, 255, 0.2) 0%, transparent 60%),
     repeating-linear-gradient(
       to right,
-      #900310 0px,
-      #b00c19 30px,
-      #a00714 60px,
-      #600003 90px,
-      #80020a 120px,
-      #900310 150px
+      #800000 0px,
+      #a80000 35px,
+      #700000 70px,
+      #500000 100px,
+      #700000 130px,
+      #800000 160px
     );
   box-shadow: 
-    inset 0 0 80px rgba(0, 0, 0, 0.85),
-    0 10px 40px rgba(0, 0, 0, 0.65);
-}
-
-.curtain-shadow-overlay {
-  background: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.4) 0%,
-    transparent 15%,
-    transparent 85%,
-    rgba(0, 0, 0, 0.65) 100%
-  );
-  pointer-events: none;
+    inset 0 0 100px rgba(0, 0, 0, 0.9),
+    0 15px 35px rgba(0, 0, 0, 0.65);
 }
 
 .stage-vignette {
   background: radial-gradient(
     circle at 50% 35%,
-    transparent 10%,
-    rgba(0, 0, 0, 0.5) 60%,
+    transparent 15%,
+    rgba(0, 0, 0, 0.5) 65%,
     rgba(0, 0, 0, 0.92) 100%
   );
   pointer-events: none;
 }
 
-/* ============================================
-   GLOWING & FLOATING ANIMATIONS
-   ============================================ */
-
-.pulse-glow {
-  animation: pulseGlow 2.4s ease-in-out infinite;
-}
-
-@keyframes pulseGlow {
-  0%, 100% {
-    text-shadow: 
-      0 0 10px rgba(255, 255, 255, 0.8),
-      0 0 20px rgba(255, 61, 154, 0.5),
-      0 0 30px rgba(255, 61, 154, 0.3);
-    transform: scale(1);
-    opacity: 0.95;
-  }
-  50% {
-    text-shadow: 
-      0 0 18px rgba(255, 255, 255, 1),
-      0 0 30px rgba(255, 61, 154, 0.85),
-      0 0 50px rgba(255, 61, 154, 0.6),
-      0 0 70px rgba(255, 61, 154, 0.3);
-    transform: scale(1.05);
-    opacity: 1;
-  }
-}
-
-/* ============================================
-   FLOATING DUST PARTICLES
-   =========================================== */
-
-.dust-particle {
-  position: absolute;
-  background: rgba(255, 255, 255, 0.28);
-  border-radius: 50%;
-  pointer-events: none;
-  filter: blur(1px);
-  animation: floatDust 12s linear infinite;
-  will-change: transform, opacity;
-}
-
-@keyframes floatDust {
-  0% {
-    transform: translateY(105vh) translateX(0) scale(0.6);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.7;
-  }
-  90% {
-    opacity: 0.7;
-  }
-  100% {
-    transform: translateY(-5vh) translateX(60px) scale(1.3);
-    opacity: 0;
-  }
-}
-
-/* ============================================
-   AMBIENT CLOUDS DRIFT
-   ============================================ */
-
-.ambient-cloud {
-  position: absolute;
-  pointer-events: none;
-  opacity: 0.22;
-  will-change: transform;
-  animation: floatCloud linear infinite;
-}
-
-@keyframes floatCloud {
-  0% {
-    transform: translateX(-180px);
-  }
-  100% {
-    transform: translateX(105vw);
-  }
-}
-
-/* ============================================
-   SPARKLE KEYFRAMES
-   ============================================ */
-
-@keyframes sparkle-anim {
-  0%, 100% {
-    transform: scale(0) rotate(0deg);
-    opacity: 0;
-  }
-  20%, 80% {
-    opacity: 0.85;
-  }
-  50% {
-    transform: scale(1.1) rotate(90deg);
-    opacity: 1;
-  }
-}
-
-.animate-sparkle {
-  animation: sparkle-anim linear infinite;
-}
-
-/* ============================================
-   AMBIENT FALLING CONFETTI
-   ============================================ */
-
-.ambient-confetti {
-  position: absolute;
-  pointer-events: none;
-  will-change: transform, opacity;
-  animation: fallConfetti linear infinite;
-}
-
-@keyframes fallConfetti {
-  0% {
-    transform: translateY(-20px) rotate(0deg) translateX(0);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.75;
-  }
-  90% {
-    opacity: 0.75;
-  }
-  100% {
-    transform: translateY(105vh) rotate(540deg) translateX(30px);
-    opacity: 0;
-  }
-}
-
-/* ============================================
-   STAGE LIGHT BEAM EFFECT
-   ============================================ */
-
 .light-beam {
   position: absolute;
   top: -10%;
   left: 50%;
-  width: 40%;
+  width: 45%;
   height: 120%;
   transform-origin: top center;
-  transform: translateX(-50%) rotate(0deg);
+  transform: translateX(-50%);
   background: linear-gradient(
     to bottom,
-    rgba(255, 255, 255, 0.15) 0%,
-    rgba(255, 255, 255, 0.03) 60%,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.02) 65%,
     transparent 100%
   );
-  filter: blur(10px);
+  filter: blur(8px);
   pointer-events: none;
   z-index: 10;
+}
+
+/* ============================================
+   FLOATING DUST PARTICLES
+   ============================================ */
+
+.dust-particle {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(0.5px);
+  animation: floatDust 10s linear infinite;
+}
+
+@keyframes floatDust {
+  0% {
+    transform: translateY(105vh) translateX(0) scale(0.7);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.6;
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-5vh) translateX(50px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.pulse-glow-prelude {
+  animation: pulseGlow 2.2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    text-shadow: 0 0 8px rgba(255,255,255,0.7), 0 0 15px rgba(255, 61, 154, 0.4);
+    transform: scale(1);
+  }
+  50% {
+    text-shadow: 0 0 16px rgba(255,255,255,0.95), 0 0 28px rgba(255, 61, 154, 0.7);
+    transform: scale(1.03);
+  }
+}
+
+/* ============================================
+   3D CSS BIRTHDAY CAKE
+   ============================================ */
+
+.cake-container {
+  position: relative;
+  width: 240px;
+  height: 250px;
+  margin: 0 auto;
+}
+
+/* Common tier positioning styling */
+.cake-tier {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* 
+   Cylinder approximation:
+   - Bottom rectangle has border-radius on bottom corners
+   - Top face is an absolute ellipse layered on top of it
+*/
+.cake-tier--bottom {
+  width: 220px;
+  height: 80px;
+  bottom: 0;
+  background: #ff7ebb; /* Rich strawberry pink */
+  border-radius: 0 0 35px 35px;
+  box-shadow: 
+    0 10px 25px rgba(0, 0, 0, 0.4),
+    inset 0 -15px 25px rgba(0, 0, 0, 0.25);
+}
+
+.cake-tier--bottom::before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: 0;
+  width: 100%;
+  height: 30px;
+  background: #ffb5d7; /* Cream lid */
+  border-radius: 50%;
+  box-shadow: inset 0 -4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.cake-tier--middle {
+  width: 170px;
+  height: 70px;
+  bottom: 65px;
+  background: #ffd93d; /* Mango yellow */
+  border-radius: 0 0 30px 30px;
+  box-shadow: inset 0 -12px 18px rgba(0, 0, 0, 0.2);
+}
+
+.cake-tier--middle::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  width: 100%;
+  height: 24px;
+  background: #fff3c3; /* Mango cream lid */
+  border-radius: 50%;
+}
+
+.cake-tier--top {
+  width: 120px;
+  height: 60px;
+  bottom: 125px;
+  background: #ff6b8b; /* Soft raspberry */
+  border-radius: 0 0 24px 24px;
+  box-shadow: inset 0 -10px 15px rgba(0, 0, 0, 0.2);
+}
+
+.cake-tier--top::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  background: #ffccd5; /* Soft raspberry cream lid */
+  border-radius: 50%;
+}
+
+/* Cream frosting drips */
+.drips {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  right: 0;
+  height: 15px;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+}
+
+.drip {
+  width: 10px;
+  height: 12px;
+  background: #ffccd5;
+  border-radius: 0 0 5px 5px;
+}
+.drips-middle .drip {
+  background: #fff3c3;
+  width: 12px;
+  height: 14px;
+}
+.drips-bottom .drip {
+  background: #ffb5d7;
+  width: 14px;
+  height: 16px;
+}
+
+/* Candles alignment on top tier */
+.candles-row {
+  position: absolute;
+  bottom: 175px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 45px;
+  pointer-events: none;
+}
+
+.candle-wrapper {
+  position: absolute;
+  bottom: 0;
+  width: 6px;
+  height: 35px;
+}
+
+.candle-body {
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    #4ecdc4 0px,
+    #4ecdc4 4px,
+    #ffffff 4px,
+    #ffffff 8px
+  );
+  border-radius: 3px 3px 0 0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+/* 9 Candles semi-circle offset coordinates */
+.candle-wrapper:nth-child(1) { left: 5px;   bottom: 4px;  z-index: 1; }
+.candle-wrapper:nth-child(2) { left: 16px;  bottom: 8px;  z-index: 2; }
+.candle-wrapper:nth-child(3) { left: 28px;  bottom: 11px; z-index: 3; }
+.candle-wrapper:nth-child(4) { left: 40px;  bottom: 13px; z-index: 4; }
+.candle-wrapper:nth-child(5) { left: 52px;  bottom: 14px; z-index: 5; } /* Center */
+.candle-wrapper:nth-child(6) { left: 64px;  bottom: 13px; z-index: 4; }
+.candle-wrapper:nth-child(7) { left: 76px;  bottom: 11px; z-index: 3; }
+.candle-wrapper:nth-child(8) { left: 88px;  bottom: 8px;  z-index: 2; }
+.candle-wrapper:nth-child(9) { left: 99px;  bottom: 4px;  z-index: 1; }
+
+.candle-wick {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1.5px;
+  height: 6px;
+  background: #3c3c3c;
+}
+
+/* Wiggling, morphing candle flame */
+.flame {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 20px;
+  background: linear-gradient(to top, #ffe234 15%, #ff3d9a 80%, transparent 100%);
+  border-radius: 50% 50% 25% 25% / 60% 60% 40% 40%;
+  transform-origin: center bottom;
+  box-shadow: 
+    0 0 6px rgba(255, 226, 52, 0.8),
+    0 0 12px rgba(255, 61, 154, 0.4);
+  animation: wiggleFlame 0.3s ease-in-out infinite alternate;
+  will-change: transform, border-radius;
+}
+
+/* Stagger candle animations so they look organic and unsynced */
+.candle-wrapper:nth-child(odd) .flame {
+  animation-duration: 0.25s;
+  animation-delay: 0.05s;
+}
+.candle-wrapper:nth-child(3n) .flame {
+  animation-duration: 0.35s;
+  animation-delay: 0.12s;
+}
+
+@keyframes wiggleFlame {
+  0% {
+    transform: translateX(-50%) scaleX(0.9) scaleY(0.95) rotate(-3deg);
+    border-radius: 50% 50% 20% 20% / 60% 60% 40% 40%;
+  }
+  100% {
+    transform: translateX(-50%) scaleX(1.1) scaleY(1.1) rotate(4deg);
+    border-radius: 45% 45% 30% 30% / 65% 65% 35% 35%;
+  }
+}
+
+/* Sparkles surrounding the cake */
+.sparkle-slow {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  fill: #ffe234;
+  opacity: 0.8;
+  animation: pulseSparkle 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulseSparkle {
+  0% {
+    transform: scale(0.6) rotate(0deg);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(1.1) rotate(90deg);
+    opacity: 0.95;
+  }
+}
+
+/* ============================================
+   BALLOON SWAYS & PENDULUM SWING
+   ============================================ */
+
+.balloon-sway-css {
+  animation: balloonSwayCSS 4.5s ease-in-out infinite alternate;
+  transform-origin: 50% 100%;
+}
+
+.balloon-sway-css-delayed {
+  animation: balloonSwayCSS 4s ease-in-out 0.5s infinite alternate-reverse;
+  transform-origin: 50% 100%;
+}
+
+@keyframes balloonSwayCSS {
+  0% {
+    transform: rotate(-5deg) translateX(-4px);
+  }
+  100% {
+    transform: rotate(5deg) translateX(4px);
+  }
+}
+
+/* Pendulum lag physics for the hanging photo1.png */
+.pendulum-swing {
+  transform-origin: top center;
+  animation: pendulumSway 4.5s ease-in-out 0.22s infinite alternate; /* delay creates the trailing inertia */
+}
+
+@keyframes pendulumSway {
+  0% {
+    transform: rotate(-12deg);
+  }
+  100% {
+    transform: rotate(12deg);
+  }
+}
+
+/* ============================================
+   AMBIENT DRIFTING ELEMENTS
+   ============================================ */
+
+.ambient-sparkle-card {
+  animation: cardSparkle 3s ease-in-out infinite;
+}
+
+@keyframes cardSparkle {
+  0%, 100% {
+    transform: scale(0.7);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.9;
+  }
 }

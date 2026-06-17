@@ -17,9 +17,9 @@ const nunito = Nunito({
 });
 
 export const metadata = {
-  title: "Magical Birthday Surprise! 🎈🎂",
+  title: "You're Invited — Adhish's 9th Birthday 🎂",
   description:
-    "You have been invited to a very special birthday celebration! Tap to open the surprise.",
+    "Come celebrate Adhish turning 9! June 21, 2026 · 7 PM · Our Home",
 };
 
 export const viewport = {
